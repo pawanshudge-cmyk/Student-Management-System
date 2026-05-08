@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary no-print">
+        <div class="container"><a class="navbar-brand" href="/">Student Management System</a></div>
+    </nav>
+    <div class="container mt-4">
+        <div class="text-center mb-4">
+            <h2>Student Performance Report</h2>
+            <hr>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white"><h5>Student Information</h5></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Name:</strong> <span th:text="${student.firstName + ' ' + student.lastName}"></span></p>
+                        <p><strong>Enrollment No:</strong> <span th:text="${student.enrollmentNumber}"></span></p>
+                        <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Course:</strong> <span th:text="${student.course}"></span></p>
+                        <p><strong>Semester:</strong> <span th:text="${student.semester}"></span></p>
+                        <p><strong>Phone:</strong> <span th:text="${student.phone}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white"><h5>Marks Details</h5></div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead class="table-secondary">
+                        <tr><th>Subject</th><th>Subject Code</th><th>Marks Obtained</th><th>Max Marks</th><th>Grade</th><th>Exam Type</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="marks : ${marksList}">
+                            <td th:text="${marks.subject.subjectName}"></td>
+                            <td th:text="${marks.subject.subjectCode}"></td>
+                            <td th:text="${marks.marksObtained}"></td>
+                            <td>100</td>
+                            <td th:text="${marks.grade}"></td>
+                            <td th:text="${marks.examType}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white"><h5>Performance Summary</h5></div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3"><h4 th:text="${totalSubjects}"></h4><p>Total Subjects</p></div>
+                    <div class="col-md-3"><h4 th:text="${totalMarks}"></h4><p>Total Marks</p></div>
+                    <div class="col-md-3"><h4><span th:text="${percentage}"></span>%</h4><p>Percentage</p></div>
+                    <div class="col-md-3"><h4 th:text="${overallGrade}"></h4><p>Overall Grade</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-print">
+            <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-print"></i> Print Report</button>
+            <a href="/reports" class="btn btn-secondary">Back to Reports</a>
+        </div>
+    </div>
+</body>
+</html>

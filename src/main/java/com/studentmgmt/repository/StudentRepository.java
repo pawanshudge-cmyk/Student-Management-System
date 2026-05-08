@@ -1,0 +1,17 @@
+package com.studentmgmt.repository;
+
+import com.studentmgmt.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface StudentRepository extends JpaRepository<Student, Long> {
+    Optional<Student> findByEmail(String email);
+    Optional<Student> findByEnrollmentNumber(String enrollmentNumber);
+    List<Student> findByCourse(String course);
+    List<Student> findBySemester(String semester);
+    List<Student> findByFirstNameContainingOrLastNameContaining(String firstName, String lastName);
+}

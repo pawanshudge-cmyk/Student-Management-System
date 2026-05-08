@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Marks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Student Management System</a>
+            <div>
+                <a class="nav-link text-white d-inline" href="/students">Students</a>
+                <a class="nav-link text-white d-inline" href="/subjects">Subjects</a>
+                <a class="nav-link text-white d-inline" href="/marks">Marks</a>
+                <a class="nav-link text-white d-inline" href="/reports">Reports</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Marks List</h2>
+            <a href="/marks/add" class="btn btn-success"><i class="fas fa-plus"></i> Add Marks</a>
+        </div>
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Grade</th>
+                    <th>Exam Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="marks, i : ${marksList}">
+                    <td th:text="${i.index + 1}"></td>
+                    <td th:text="${marks.student.firstName + ' ' + marks.student.lastName}"></td>
+                    <td th:text="${marks.subject.subjectName}"></td>
+                    <td th:text="${marks.marksObtained}"></td>
+                    <td th:text="${marks.grade}"></td>
+                    <td th:text="${marks.examType}"></td>
+                    <td>
+                        <a th:href="@{/marks/edit/{id}(id=${marks.id})}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                        <a th:href="@{/marks/delete/{id}(id=${marks.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
